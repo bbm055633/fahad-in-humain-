@@ -1,0 +1,6 @@
+{
+  "name": "Fahad-Ai",
+  "description": "منصة ذكية موجهة للسوق السعودي تجمع تقويم ذكي، دوام، متجر خدمات، وكلاء ذكاء اصطناعي، وعبادات إسلامية",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
