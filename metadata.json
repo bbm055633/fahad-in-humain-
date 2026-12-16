@@ -1,6 +1,6 @@
 {
   "name": "Fahad-Ai",
-  "description": "منصة ذكية موجهة للسوق السعودي تجمع تقويم ذكي، دوام، متجر خدمات، وكلاء ذكاء اصطناعي، وعبادات إسلامية",
+  "description": "All-in-one open-source Android productivity assistant featuring Hijri/Gregorian scheduling, prayer conflict alerts, ZATCA VAT & Zakat calculators, and smart AI workflows.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

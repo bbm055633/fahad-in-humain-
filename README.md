@@ -1,6 +1,10 @@
 # Fahad-Ai
 
-**Fahad-Ai** is an all-in-one Android productivity and lifestyle platform tailored for Saudi Arabia. Built with Kotlin and Jetpack Compose in a clean **White Smooth Flowing** Material 3 aesthetic, it brings together daily planning, prayer and work-shift (`Dawam`) conflict detection, Islamic worship tracking, Saudi financial calculators (Zakat & ZATCA VAT), a digital services store, and persona-based AI assistants—all with instant bilingual Arabic/English (`RTL`/`LTR`) switching.
+> All-in-one open-source Android productivity assistant featuring Hijri/Gregorian scheduling, prayer conflict alerts, ZATCA VAT & Zakat calculators, and smart AI workflows.
+
+## Overview
+
+Initial public open-source release of **Fahad-Ai**, an Android daily productivity and personal assistant tailored for localized Saudi workflows, smart scheduling, and financial utilities. Built with Kotlin and Jetpack Compose in a clean **White Smooth Flowing** Material 3 aesthetic, it supports work-shift (`Dawam`) management, Islamic worship tracking, a digital services store, and instant bilingual Arabic/English (`RTL`/`LTR`) switching.
 
 ---
 
@@ -99,8 +103,8 @@ app/src/main/java/com/example/
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/<your-username>/fahad-ai.git
-   cd fahad-ai
+   git clone https://github.com/bbm055633/fahad-in-humain-.git
+   cd fahad-in-humain-
    ```
 
 2. **Configure environment variables (optional)**
