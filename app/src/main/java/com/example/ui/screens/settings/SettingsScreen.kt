@@ -21,6 +21,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.BuildConfig
 import com.example.data.repository.FahadRepository
 import com.example.ui.components.WhiteFlowingCard
 import com.example.ui.theme.*
@@ -271,45 +272,47 @@ fun SettingsScreen(
             }
 
             // ═══════════════════════════════════════════════════════
-            // وضع التطوير السري (Dev Mode: DEV2024)
+            // وضع التطوير (متاح في نسخ التطوير Debug فقط)
             // ═══════════════════════════════════════════════════════
-            item {
-                WhiteFlowingCard(
-                    borderColor = if (userProfile.isDevModeActive) SuccessGreen else FahadBorder
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
+            if (BuildConfig.DEBUG) {
+                item {
+                    WhiteFlowingCard(
+                        borderColor = if (userProfile.isDevModeActive) SuccessGreen else FahadBorder
                     ) {
-                        Column {
-                            Text(
-                                text = if (isArabic) "وضع المطورين السري (Dev Mode)" else "Developer Mode",
-                                fontSize = 13.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = if (userProfile.isDevModeActive) SuccessGreen else TextPrimary
-                            )
-                            Text(
-                                text = if (userProfile.isDevModeActive) (if (isArabic) "مفعل: حساب فهد التجريبي + 100 نقطة" else "Active: 100 test pts")
-                                       else (if (isArabic) "يتطلب المفتاح السري DEV2024" else "Requires secret key DEV2024"),
-                                fontSize = 11.sp,
-                                color = TextSecondary
-                            )
-                        }
-
-                        Button(
-                            onClick = { showDevModeDialog = true },
-                            shape = RoundedCornerShape(12.dp),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = if (userProfile.isDevModeActive) SuccessGreen else FahadSurfaceVariant,
-                                contentColor = if (userProfile.isDevModeActive) FahadWhite else TextPrimary
-                            )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text(
-                                text = if (userProfile.isDevModeActive) (if (isArabic) "مفعل ✓" else "Active ✓")
-                                       else (if (isArabic) "تفعيل" else "Activate"),
-                                fontSize = 11.sp
-                            )
+                            Column {
+                                Text(
+                                    text = if (isArabic) "وضع المطورين (Dev Mode)" else "Developer Mode",
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (userProfile.isDevModeActive) SuccessGreen else TextPrimary
+                                )
+                                Text(
+                                    text = if (userProfile.isDevModeActive) (if (isArabic) "مفعل: حساب تجريبي + 100 نقطة" else "Active: 100 test pts")
+                                           else (if (isArabic) "متاح في بيئة التطوير فقط" else "Available in debug builds only"),
+                                    fontSize = 11.sp,
+                                    color = TextSecondary
+                                )
+                            }
+
+                            Button(
+                                onClick = { showDevModeDialog = true },
+                                shape = RoundedCornerShape(12.dp),
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = if (userProfile.isDevModeActive) SuccessGreen else FahadSurfaceVariant,
+                                    contentColor = if (userProfile.isDevModeActive) FahadWhite else TextPrimary
+                                )
+                            ) {
+                                Text(
+                                    text = if (userProfile.isDevModeActive) (if (isArabic) "مفعل ✓" else "Active ✓")
+                                           else (if (isArabic) "تفعيل" else "Activate"),
+                                    fontSize = 11.sp
+                                )
+                            }
                         }
                     }
                 }
@@ -424,7 +427,7 @@ fun SettingsScreen(
     // ═══════════════════════════════════════════════════════
     // حوار تفعيل وضع المطورين (Dev Mode: DEV2024)
     // ═══════════════════════════════════════════════════════
-    if (showDevModeDialog) {
+    if (BuildConfig.DEBUG && showDevModeDialog) {
         var devPasscodeInput by remember { mutableStateOf("") }
 
         AlertDialog(

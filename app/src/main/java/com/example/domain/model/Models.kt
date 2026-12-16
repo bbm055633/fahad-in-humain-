@@ -152,9 +152,9 @@ data class StoreProduct(
 
 data class UserProfile(
     val fullName: String = "فهد بن عبد العزيز",
-    val username: String = "fahad_sa",
-    val email: String = "fahad61119@gmail.com",
-    val phone: String = "+966 50 123 4567",
+    val username: String = "fahad_demo",
+    val email: String = "demo@fahad-ai.example",
+    val phone: String = "+966 50 000 0000",
     val pointsBalance: Int = 100, // 1 pt = 1 SAR
     val streakDays: Int = 7,
     val isDevModeActive: Boolean = false,

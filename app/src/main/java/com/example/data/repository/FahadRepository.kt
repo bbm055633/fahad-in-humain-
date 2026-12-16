@@ -1,5 +1,6 @@
 package com.example.data.repository
 
+import com.example.BuildConfig
 import com.example.domain.model.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -21,9 +22,9 @@ object FahadRepository {
     private val _userProfile = MutableStateFlow(
         UserProfile(
             fullName = "فهد بن عبد العزيز",
-            username = "fahad_sa",
-            email = "fahad61119@gmail.com",
-            phone = "+966 50 123 4567",
+            username = "fahad_demo",
+            email = "demo@fahad-ai.example",
+            phone = "+966 50 000 0000",
             pointsBalance = 100, // 100 نقطة = 100 ريال
             streakDays = 7,
             isDevModeActive = false,
@@ -544,9 +545,10 @@ object FahadRepository {
     }
 
     /**
-     * تفعيل وضع المطورين Dev Mode بالمفتاح السري "DEV2024"
+     * تفعيل وضع المطورين Dev Mode (متاح في نسخ التطوير Debug فقط)
      */
     fun activateDevMode(passcode: String): Boolean {
+        if (!BuildConfig.DEBUG) return false
         if (passcode.trim() == "DEV2024") {
             _userProfile.update {
                 it.copy(
